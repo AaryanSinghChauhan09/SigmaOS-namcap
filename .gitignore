@@ -1,0 +1,5 @@
+# SigmaOS namcap ignores
+*.swp
+*.swo
+*~
+.DS_Store
