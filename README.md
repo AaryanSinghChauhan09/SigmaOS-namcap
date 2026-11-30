@@ -19,29 +19,8 @@ Package checker for SigmaOS, inspired by Arch Linux `namcap`.
 ./tools-sigmaos.sh install
 ```
 
-## Usage
+## Commands
 
-```bash
-# Check a package
-sigmaos-namcap /path/to/package.pkg.tar.zst
+`sigmaos-namcap` — Package checker.
 
-# Check with verbose output
-sigmaos-namcap -v /path/to/package.pkg.tar.zst
-
-# Check specific rules
-sigmaos-namcap --rules deps,scripts /path/to/package.pkg.tar.zst
-```
-
-## Checks Performed
-
-- **Dependencies**: Missing or unnecessary dependencies
-- **Permissions**: Incorrect file ownership or permissions
-- **Scripts**: Invalid install/remove scriptlets
-- **Files**: Forbidden files or directories
-- **Metadata**: Missing or incorrect package metadata
-
-## See Also
-
-- [SigmaOS-makepkg](https://github.com/AaryanSinghChauhan09/SigmaOS-makepkg) - Package builder
-- [SigmaOS-pacman-contrib](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib) - pacman-contrib utilities
-- [SigmaOS-pkg-solver](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-solver) - Package solver
+- `lint/check/validate`
