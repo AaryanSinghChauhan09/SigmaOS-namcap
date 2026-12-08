@@ -1,46 +1,68 @@
 #!/usr/bin/env bash
-# SigmaOS interconnect tool - standardized commands
+# SPDX-License-Identifier: GPL-3.0-or-later
+# tools-sigmaos.sh - SigmaOS component interconnect tool
+
 set -euo pipefail
 
-case "${1:-}" in
-    info)
-        echo "Component: ${COMPONENT_NAME:-unknown}"
-        echo "Version: ${COMPONENT_VERSION:-0.1.0}"
-        echo "Format: ${COMPONENT_FORMAT:-unknown}"
-        ;;
-    test)
-        echo "Running tests for ${COMPONENT_NAME:-unknown}..."
-        # Add test commands here
-        ;;
-    build)
-        echo "Building ${COMPONENT_NAME:-unknown}..."
-        # Add build commands here
-        ;;
-    deps)
-        echo "Checking dependencies for ${COMPONENT_NAME:-unknown}..."
-        # Add dependency checks here
-        ;;
-    check)
-        echo "Checking ${COMPONENT_NAME:-unknown}..."
-        # Add check commands here
-        ;;
-    peers)
-        echo "Listing peers for ${COMPONENT_NAME:-unknown}..."
-        # Add peer listing here
-        ;;
-    link)
-        echo "Linking ${COMPONENT_NAME:-unknown}..."
-        # Add linking commands here
-        ;;
-    status)
-        echo "Status for ${COMPONENT_NAME:-unknown}: OK"
-        ;;
-    sync)
-        echo "Syncing ${COMPONENT_NAME:-unknown}..."
-        # Add sync commands here
-        ;;
-    *)
-        echo "Usage: tools-sigmaos.sh {info|test|build|deps|check|peers|link|status|sync}"
-        exit 1
-        ;;
-esac
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPONENT_NAME="sigmaos-namcap"
+
+usage() {
+    cat <<USAGE
+Usage: $0 <command> [args...]
+
+Commands:
+  install     Install this component
+  uninstall   Remove this component
+  status      Show component status
+  info        Show component information
+  help        Show this help
+
+Examples:
+  $0 install
+  $0 status
+  $0 info
+USAGE
+}
+
+cmd_install() {
+    echo "Installing $COMPONENT_NAME..."
+    sudo install -m 755 "$SCRIPT_DIR/sigmaos-namcap" /usr/local/bin/
+    echo "Installed $COMPONENT_NAME to /usr/local/bin/"
+}
+
+cmd_uninstall() {
+    echo "Uninstalling $COMPONENT_NAME..."
+    sudo rm -f "/usr/local/bin/sigmaos-namcap"
+    echo "Uninstalled $COMPONENT_NAME"
+}
+
+cmd_status() {
+    if command -v sigmaos-namcap >/dev/null 2>&1; then
+        echo "$COMPONENT_NAME is installed"
+        sigmaos-namcap --help 2>/dev/null | head -5 || true
+    else
+        echo "$COMPONENT_NAME is not installed"
+    fi
+}
+
+cmd_info() {
+    echo "Component: $COMPONENT_NAME"
+    echo "Description: Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap."
+    echo "Type: package_manager"
+    echo "Version: 0.1.0"
+    echo "License: GPL-3.0-or-later"
+}
+
+main() {
+    case "${1:-help}" in
+        install)   cmd_install ;;
+        uninstall) cmd_uninstall ;;
+        status)    cmd_status ;;
+        info)      cmd_info ;;
+        help|--help|-h) usage ;;
+        *) echo "Unknown command: $1" >&2; usage; exit 1 ;;
+    esac
+}
+
+main "$@"
