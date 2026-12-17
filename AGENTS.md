@@ -19,3 +19,7 @@ bash -n SigmaOS-namcap
 - GPL-3.0-or-later license.
 - No hardcoded secrets.
 - Component manifest: `COMPONENT.toml`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-namcap-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
