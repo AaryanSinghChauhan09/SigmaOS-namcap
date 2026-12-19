@@ -1,6 +1,6 @@
 ---
 name: sigmaos-namcap-maintenance
-description: Maintain SigmaOS-namcap (sigmaos): Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap.
+description: "Maintain SigmaOS-namcap (sigmaos): Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap."
 ---
 
 # SigmaOS-namcap Maintenance & Parity Skill
