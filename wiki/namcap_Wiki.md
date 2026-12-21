@@ -1,6 +1,6 @@
 # SigmaOS-namcap Component Wiki
 
-Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap.
+Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap
 
 ## Overview
 
