@@ -4,7 +4,7 @@ Package checker for SigmaOS. Analyzes built packages for common mistakes and pol
 
 ## Overview
 
-`SigmaOS-namcap` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-namcap` — Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
