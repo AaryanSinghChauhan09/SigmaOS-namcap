@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** package_manager
-- **Depends on:** sigmaos-makepkg
+- **Depends on:** SigmaOS-makepkg
 
 ## What's next
 
