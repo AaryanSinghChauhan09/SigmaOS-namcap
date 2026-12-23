@@ -36,4 +36,4 @@ Package checker for SigmaOS, inspired by Arch Linux `namcap`.
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
 - [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
-- [SigmaOS-makepkg](https://github.com/AaryanSinghChauhan09/SigmaOS-makepkg) — declared dependency
+- [SigmaOS-makepkg](https://github.com/AaryanSinghChauhan09/SigmaOS-makepkg) — Arch PKGBUILD parser and package-build model — parses PKGBUILD bash-assignment syntax into a validated Pkgbuild struct and renders back deterministically
