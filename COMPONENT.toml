@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-namcap"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Package checker for SigmaOS. Analyzes built packages for common mistakes and policy violations. Inspired by Arch Linux namcap."
 
